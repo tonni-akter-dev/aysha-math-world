@@ -39,39 +39,39 @@ const FaqSection = () => {
   const faqItems: FAQItem[] = [
     {
       id: 1,
-      question: "How do I enroll in a course?",
+      question: "কীভাবে কোর্সে ভর্তি হবো?",
       answer:
-        "You can enroll by browsing the course catalog, selecting your desired course, and clicking the enroll button. The course will then appear in your dashboard.",
+        "সব কোর্স পেজ থেকে তোমার শ্রেণী ও বিষয়ের কোর্স বেছে নাও, \"ভর্তি হও\" চাপো, তারপর bKash/Nagad-এ পেমেন্ট করো। পেমেন্ট নিশ্চিত হলেই কোর্সটা তোমার ড্যাশবোর্ডে চলে আসবে।",
     },
     {
       id: 2,
-      question: "Can I access courses on mobile devices?",
+      question: "মোবাইল থেকে কি ক্লাস করা যাবে?",
       answer:
-        "Yes, our LMS is fully responsive and works seamlessly on mobile phones, tablets, and desktops.",
+        "হ্যাঁ। পুরো সাইট মোবাইল, ট্যাবলেট আর কম্পিউটারে একইভাবে চলে। লাইভ ক্লাস, রেকর্ডেড ভিডিও, পরীক্ষা সবই মোবাইল থেকে দেওয়া যায়।",
     },
     {
       id: 3,
-      question: "How do I track my learning progress?",
+      question: "হোমওয়ার্ক কীভাবে জমা দেবো?",
       answer:
-        "Your progress is automatically tracked. You can see completed lessons, ongoing modules, and overall progress from your dashboard.",
+        "খাতায় লিখে মোবাইলে ছবি তুলে আপলোড করবে। শিক্ষক ছবির উপরেই ভুলগুলো দাগিয়ে নম্বর দেবেন, আর তুমি সেই দাগানো খাতা ও মন্তব্য ড্যাশবোর্ডে দেখতে পাবে।",
     },
     {
       id: 4,
-      question: "Will I receive a certificate after completion?",
+      question: "পরীক্ষা কীভাবে হয়?",
       answer:
-        "Yes, after successfully completing a course, you will receive a downloadable certificate.",
+        "বোর্ড পরীক্ষার মতো MCQ ও সৃজনশীল (CQ) দুই ধরনের পরীক্ষা হয়। MCQ-এর রেজাল্ট সাথে সাথে পাবে, আর সৃজনশীলের খাতা শিক্ষক দেখে নম্বর দেবেন।",
     },
     {
       id: 5,
-      question: "Can instructors manage their own content?",
+      question: "অভিভাবক কি সন্তানের অগ্রগতি দেখতে পারবেন?",
       answer:
-        "Absolutely. Instructors can upload videos, documents, quizzes, assignments, and track learner performance.",
+        "হ্যাঁ। ড্যাশবোর্ডে হোমওয়ার্ক, পরীক্ষার নম্বর আর অধ্যায় অনুযায়ী ভালো ও দুর্বল দিক দেখা যায়।",
     },
     {
       id: 6,
-      question: "What if I forget my password?",
+      question: "পাসওয়ার্ড ভুলে গেলে কী করবো?",
       answer:
-        "Click on the 'Forgot Password' option on the login page and follow the instructions sent to your email.",
+        "লগইন পেজে \"পাসওয়ার্ড ভুলে গেছেন?\" চাপো। তোমার মোবাইল নম্বরে একটা কোড যাবে, সেটা দিয়ে নতুন পাসওয়ার্ড দিতে পারবে।",
     },
   ];
 
@@ -80,13 +80,13 @@ const FaqSection = () => {
   };
 
   return (
-    <div className="bg-[#F4F6F8] dark:bg-transparent lg:p-24 p-5 mt-8">
+    <div id="faq" className="scroll-mt-28 bg-[#F4F6F8] dark:bg-transparent lg:p-24 p-5 mt-8">
       <div className="text-center mb-10">
         <h1 className="text-[52px] font-semibold text-[#252B37] dark:text-white mb-2">
-          Frequently Asked Questions
+          সাধারণ প্রশ্ন ও উত্তর
         </h1>
         <p className="text-2xl text-[#6D7179] dark:text-[#B3B3B3] font-medium">
-          Everything you need to know about <br /> our Learning Management System
+          ভর্তি, ক্লাস, হোমওয়ার্ক ও পরীক্ষা নিয়ে যা জানা দরকার
         </p>
       </div>
 

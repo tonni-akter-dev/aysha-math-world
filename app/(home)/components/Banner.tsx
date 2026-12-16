@@ -7,6 +7,7 @@ import shape1 from "../../../public/shape1.png";
 import shape2 from "../../../public/shape2.png";
 import banner from "../../../public/banner.png";
 import Link from "next/link";
+import { site } from "@/lib/site";
 
 const floating = {
   animate: {
@@ -42,30 +43,28 @@ const Banner = () => {
           {/* LEFT CONTENT */}
           <div>
             <p className="text-blue-600 font-medium mb-3">
-              স্মার্টভাবে শিখুন। দক্ষতা তৈরি করুন। দ্রুত সফল হোন।
+              {site.tagline}
             </p>
 
             <h1 className="text-4xl lg:text-6xl font-bold leading-tight text-gray-900">
               <span className="text-orange-400">SSC & HSC </span>
               শিক্ষার্থীদের জন্য সেরা অনলাইন প্ল্যাটফর্ম
             </h1>
-            <p className="mt-5 text-gray-600 max-w-xl">
-              EduAll-এর সাথে যেকোনো সময়, যেকোনো জায়গা থেকে শিখুন।
-            </p>
+            <p className="mt-5 text-gray-600 max-w-xl">{site.description}</p>
 
-            <div className="flex gap-4 mt-8">
-          
-              <Link href="/courses">
-                <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-full hover:bg-blue-50 transition">
-                  আমাদের কোর্সসমূহ
-                </button>
+            <div className="flex flex-wrap gap-4 mt-8">
+              <Link
+                href="/courses"
+                className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 transition font-medium"
+              >
+                আমাদের কোর্সসমূহ
               </Link>
-
-           <Link href="/about">
-              <button className="border border-blue-600 text-blue-600 px-6 py-3 rounded-full hover:bg-blue-50 transition">
+              <Link
+                href="/about"
+                className="border border-blue-600 text-blue-600 px-6 py-3 rounded-full hover:bg-blue-50 transition font-medium"
+              >
                 আমাদের সম্পর্কে
-              </button>
-           </Link>
+              </Link>
             </div>
           </div>
 
@@ -97,7 +96,7 @@ const Banner = () => {
               className="absolute top-6 left-0 bg-white shadow-lg rounded-xl px-4 py-3 flex items-center gap-3">
               <Users className="text-blue-600" size={20} />
               <div>
-                <p className="font-semibold text-sm">৩৬হাজার+</p>
+                <p className="font-semibold text-sm">{site.stats.enrolledStudents}</p>
                 <p className="text-xs text-gray-500">ভর্তি শিক্ষার্থী</p>
               </div>
             </motion.div>
@@ -110,7 +109,7 @@ const Banner = () => {
               <Phone className="text-green-600" size={18} />
               <div>
                 <p className="text-sm font-semibold">অনলাইন সাপোর্ট</p>
-                <p className="text-xs text-blue-600">(880) 16556-0127</p>
+                <p className="text-xs text-blue-600">{site.phones[0]}</p>
               </div>
             </motion.div>
           </div>

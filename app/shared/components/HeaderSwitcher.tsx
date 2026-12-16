@@ -7,12 +7,15 @@ import Header2 from "./Header2";
 const HeaderSwitcher = () => {
   const pathname = usePathname();
 
-  // Only show Header on home page
+  // Full-screen auth pages have their own branding
+  if (["/login", "/signup", "/forgot-password"].includes(pathname)) return null;
+
+  // Dashboard pages use the compact header
   if (pathname === "/user/profile") {
     return <Header2 />;
   }
 
-  // Show Header2 on all other pages
+  // Main site header everywhere else
   return <Header />;
 };
 

@@ -4,6 +4,8 @@
 import React from "react";
 import CountUp from "react-countup";
 import { motion, easeOut } from "framer-motion";
+import Link from "next/link";
+import { site } from "@/lib/site";
 
 /* ===== Animation Variants ===== */
 
@@ -72,7 +74,7 @@ const About = () => {
             className="absolute top-10 -left-6 bg-blue-600 text-white rounded-xl px-6 py-4 text-center shadow-lg"
           >
             <h3 className="text-3xl font-bold">
-              <CountUp start={0} end={16} duration={2.5} />+
+              <CountUp start={0} end={site.stats.yearsOfExperience} duration={2.5} />+
             </h3>
             <p className="text-sm">বছরের অভিজ্ঞতা</p>
           </motion.div>
@@ -102,7 +104,7 @@ const About = () => {
             className="text-blue-600 font-semibold flex items-center gap-2 mb-3"
           >
             <span className="w-2 h-2 bg-blue-600 rounded-full" />
-            এডুঅল সম্পর্কে
+            {site.nameBn} সম্পর্কে
           </motion.span>
 
           {/* Heading */}
@@ -118,7 +120,7 @@ const About = () => {
             variants={fadeUp}
             className="text-gray-600 mb-8"
           >
-            এডুঅল-এ স্বাগতম, যেখানে শিক্ষার কোনো সীমা নেই। আপনি ছাত্র, পেশাজীবী বা আজীবন শিক্ষার্থী হোন না কেন, আমরা আপনার বৃদ্ধিতে সহায়তা করার জন্য সরঞ্জাম এবং নির্দেশনা প্রদান করি।
+            গণিত ভয়ের বিষয় নয়, বোঝার বিষয়। ছোট ব্যাচে লাইভ ক্লাস, প্রতিটি হোমওয়ার্কের খাতা দেখা আর বোর্ড প্যাটার্নে নিয়মিত পরীক্ষার মাধ্যমে আমরা প্রতিটি শিক্ষার্থীকে ধাপে ধাপে আত্মবিশ্বাসী করে তুলি।
           </motion.p>
 
           {/* ================= Mission ================= */}
@@ -190,25 +192,12 @@ const About = () => {
             variants={fadeUp}
             className="flex items-center gap-6"
           >
-            <button className="bg-blue-600 text-white px-6 py-3 rounded-full font-medium hover:bg-blue-700 transition">
+            <Link
+              href="/about"
+              className="bg-blue-600 text-white px-6 py-3 rounded-full font-medium hover:bg-blue-700 transition"
+            >
               আরও পড়ুন →
-            </button>
-
-            <div className="flex items-center gap-3">
-              <img
-                src="https://randomuser.me/api/portraits/men/32.jpg"
-                alt="সিইও"
-                className="w-10 h-10 rounded-full"
-              />
-              <div>
-                <p className="text-sm font-semibold text-gray-900">
-                  জন ম্যাককয়
-                </p>
-                <p className="text-xs text-gray-500">
-                  কোম্পানির সিইও
-                </p>
-              </div>
-            </div>
+            </Link>
           </motion.div>
         </motion.div>
       </div>

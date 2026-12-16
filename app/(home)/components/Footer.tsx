@@ -2,91 +2,117 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Send } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Phone, Mail, MapPin, Facebook, Youtube } from "lucide-react";
+import logo from "@/public/logo.png";
+import { site } from "@/lib/site";
+
+const navLinks = [
+  { href: "/about", label: "আমাদের সম্পর্কে" },
+  { href: "/courses", label: "সব কোর্স" },
+  { href: "/blog", label: "ব্লগ" },
+  { href: "/contact", label: "যোগাযোগ" },
+  { href: "/#faq", label: "সাধারণ প্রশ্ন" },
+];
+
+const classLinks = [
+  { href: "/courses?class=7", label: "শ্রেণী ৭ — গণিত" },
+  { href: "/courses?class=8", label: "শ্রেণী ৮ — গণিত" },
+  { href: "/courses?class=9", label: "শ্রেণী ৯ — গণিত" },
+  { href: "/courses?class=10", label: "SSC — সাধারণ ও উচ্চতর গণিত" },
+  { href: "/courses?class=11", label: "HSC — উচ্চতর গণিত" },
+];
+
+/** Pages that have their own full-screen layout and no site footer. */
+const HIDE_ON = ["/login", "/signup", "/forgot-password"];
 
 const Footer = () => {
+  const pathname = usePathname();
+  if (HIDE_ON.includes(pathname)) return null;
+
+  const { facebook, youtube } = site.social;
+  const year = new Date().getFullYear();
+
   return (
     <footer className="bg-[#F3F7FB] text-gray-800 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-5 gap-10">
-        {/* Logo & Description */}
+      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        {/* Brand */}
         <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Image src="/assets/logo.png" alt="EduAll Logo" width={40} height={40} />
-            <span className="font-bold text-xl text-blue-600">EduAll</span>
-          </div>
-          <p className="text-sm text-gray-600">
-            EduAll exceeded all my expectations! The instructors were not only experts.
-          </p>
-          <div className="flex gap-3 mt-2 text-blue-600 text-lg">
-            <Link href="#"><Facebook className="hover:text-blue-800 transition" /></Link>
-            <Link href="#"><Twitter className="hover:text-blue-800 transition" /></Link>
-            <Link href="#"><Instagram className="hover:text-blue-800 transition" /></Link>
-            {/* <Link href="#"><Pinterest className="hover:text-blue-800 transition" /></Link> */}
-          </div>
+          <Link href="/" className="inline-block">
+            <Image src={logo} alt={site.name} className="h-auto w-40" />
+          </Link>
+          <p className="text-sm text-gray-600 leading-relaxed">{site.description}</p>
+          {(facebook || youtube) && (
+            <div className="flex gap-3 text-blue-600">
+              {facebook && (
+                <a href={facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
+                  <Facebook className="hover:text-blue-800 transition" />
+                </a>
+              )}
+              {youtube && (
+                <a href={youtube} target="_blank" rel="noreferrer" aria-label="YouTube">
+                  <Youtube className="hover:text-blue-800 transition" />
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Navigation */}
         <div>
-          <h3 className="font-semibold text-lg mb-4">Navigation</h3>
+          <h3 className="font-semibold text-lg mb-4">প্রয়োজনীয় লিংক</h3>
           <ul className="space-y-2 text-gray-600">
-            <li><Link href="#" className="hover:text-blue-600 transition">About us</Link></li>
-            <li><Link href="#" className="hover:text-blue-600 transition">Courses</Link></li>
-            <li><Link href="#" className="hover:text-blue-600 transition">Instructor</Link></li>
-            <li><Link href="#" className="hover:text-blue-600 transition">FAQs</Link></li>
-            <li><Link href="#" className="hover:text-blue-600 transition">Blogs</Link></li>
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-blue-600 transition">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Category */}
+        {/* Classes */}
         <div>
-          <h3 className="font-semibold text-lg mb-4">Category</h3>
+          <h3 className="font-semibold text-lg mb-4">শ্রেণী অনুযায়ী কোর্স</h3>
           <ul className="space-y-2 text-gray-600">
-            <li><Link href="#" className="hover:text-blue-600 transition">UI/UX Design</Link></li>
-            <li><Link href="#" className="hover:text-blue-600 transition">Web Development</Link></li>
-            <li><Link href="#" className="hover:text-blue-600 transition">Python Development</Link></li>
-            <li><Link href="#" className="hover:text-blue-600 transition">Digital Marketing</Link></li>
-            <li><Link href="#" className="hover:text-blue-600 transition">Graphic Design</Link></li>
+            {classLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-blue-600 transition">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Contact Us */}
+        {/* Contact */}
         <div>
-          <h3 className="font-semibold text-lg mb-4">Contact Us</h3>
+          <h3 className="font-semibold text-lg mb-4">যোগাযোগ</h3>
           <ul className="space-y-2 text-gray-600">
-            <li className="flex items-center gap-2"><Phone className="w-4 h-4" /> (207) 555-0119</li>
-            <li className="flex items-center gap-2"><Phone className="w-4 h-4" /> (704) 555-0127</li>
-            <li className="flex items-center gap-2"><Mail className="w-4 h-4" /> dwallo@gmail.com</li>
-            <li className="flex items-center gap-2"><Mail className="w-4 h-4" /> eduAll@gmail.com</li>
-            <li className="flex items-center gap-2"><MapPin className="w-4 h-4" /> 5488 Srker Rd, 8745 Doer Dr</li>
+            {site.phones.map((p) => (
+              <li key={p} className="flex items-center gap-2">
+                <Phone className="w-4 h-4 shrink-0" /> {p}
+              </li>
+            ))}
+            {site.emails.map((e) => (
+              <li key={e} className="flex items-center gap-2">
+                <Mail className="w-4 h-4 shrink-0" /> {e}
+              </li>
+            ))}
+            {site.address && (
+              <li className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 shrink-0 mt-1" /> {site.address}
+              </li>
+            )}
           </ul>
-        </div>
-
-        {/* Subscribe */}
-        <div>
-          <h3 className="font-semibold text-lg mb-4">Subscribe Here</h3>
-          <p className="text-gray-600 text-sm mb-3">
-            Enter your email address to register for our newsletter subscription
-          </p>
-          <div className="flex">
-            <input
-              type="email"
-              placeholder="Email..."
-              className="w-full px-3 py-2 rounded-l-lg border border-gray-300 focus:outline-none"
-            />
-            <button className="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700 transition">
-              <Send className="w-4 h-4" />
-            </button>
-          </div>
         </div>
       </div>
 
-      {/* Bottom Footer */}
-      <div className="border-t border-gray-300 mt-10 pt-4 text-sm flex flex-col md:flex-row justify-between px-4 max-w-7xl mx-auto text-gray-500">
-        <span>© 2024 EduAll. All Rights Reserved.</span>
-        <div className="flex gap-4 mt-2 md:mt-0">
-          <Link href="#" className="hover:text-blue-600 transition">Privacy Policy</Link>
-          <Link href="#" className="hover:text-blue-600 transition">Terms & Conditions</Link>
-        </div>
+      <div className="border-t border-gray-300 mt-10 pt-4 text-sm flex flex-col md:flex-row justify-between gap-2 px-4 max-w-7xl mx-auto text-gray-500">
+        <span>
+          © {year} {site.name}। সর্বস্বত্ব সংরক্ষিত।
+        </span>
       </div>
     </footer>
   );
