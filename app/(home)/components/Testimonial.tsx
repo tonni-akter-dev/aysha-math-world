@@ -4,46 +4,17 @@ import profile from "../../../public/profile.png";
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
 import { motion } from "framer-motion";
+import { testimonials } from "@/lib/site";
 
 const Testimonial = () => {
-  const customerCards = [
-    {
-      name: "James Harden",
-      position: "CEO at Bright Solutions",
-      testimonial:
-        "Our remote team stays connected and productive with real-time updates and task tracking. It's the best project management tool we've used.",
-    },
-    {
-      name: "Sarah Johnson",
-      position: "Founder at CreativeHub",
-      testimonial:
-        "Our remote team stays connected and productive with real-time updates and task tracking. It's the best project management tool we've used.",
-    },
-    {
-      name: "Sarah Harden",
-      position: "CEO at Bright Solutions",
-      testimonial:
-        "Our remote team stays connected and productive with real-time updates and task tracking. It's the best project management tool we've used.",
-    },
-    {
-      name: "Michael Chen",
-      position: "Property Manager",
-      testimonial:
-        "Our remote team stays connected and productive with real-time updates and task tracking. It's the best project management tool we've used.",
-    },
-    {
-      name: "Emily Rodriguez",
-      position: "Landlord",
-      testimonial:
-        "Our remote team stays connected and productive with real-time updates and task tracking. It's the best project management tool we've used.",
-    },
-    {
-      name: "David Thompson",
-      position: "Tenant",
-      testimonial:
-        "Our remote team stays connected and productive with real-time updates and task tracking. It's the best project management tool we've used.",
-    },
-  ];
+  // Real reviews come from lib/site.ts (later: admin panel). Hidden while empty.
+  if (testimonials.length === 0) return null;
+
+  const customerCards = testimonials.map((t) => ({
+    name: t.name,
+    position: t.role,
+    testimonial: t.text,
+  }));
 
   const duplicatedCards = [...customerCards, ...customerCards];
 
@@ -59,10 +30,10 @@ const Testimonial = () => {
           ease: "easeOut",
         }}>
         <h2 className="text-[48px] font-bold text-[#292929] dark:text-white mb-6">
-          Join Thousands of <br /> Happy Students
+          শিক্ষার্থী ও অভিভাবকদের কথা
         </h2>
        <p className="text-neutral-500 dark:text-neutral-50 font-medium text-lg">
-  Trusted by learners and educators worldwide <br /> to deliver better learning experiences.
+  যারা আমাদের সাথে পড়েছে, তাদের নিজের ভাষায়
 </p>
 
       </motion.div>
@@ -88,7 +59,7 @@ const Testimonial = () => {
                              dark:bg-black bg-white  rounded-lg lg:rounded-xl flex gap-1  lg:gap-2 items-center"
                 style={{ boxShadow: "0px 1.86px 11.17px 0px #14142B14" }}
               >
-                <MessageCircleMore className="lg:size-5 size-2.5" /> Their words
+                <MessageCircleMore className="lg:size-5 size-2.5" /> তাদের কথা
               </button>
               <p className="text-[8px] lg:text-base text-[#545454] font-medium mb-9.5 dark:text-[#FAFAFA]">
                 {customer.testimonial}
@@ -137,7 +108,7 @@ const Testimonial = () => {
                              dark:bg-black bg-white  rounded-lg lg:rounded-xl flex gap-1  lg:gap-2 items-center"
                 style={{ boxShadow: "0px 1.86px 11.17px 0px #14142B14" }}
               >
-                <MessageCircleMore className="lg:size-5 size-2.5" /> Their words
+                <MessageCircleMore className="lg:size-5 size-2.5" /> তাদের কথা
               </button>
               <p className="text-[8px] lg:text-base text-[#545454] font-medium mb-9.5 dark:text-[#FAFAFA]">
                 {customer.testimonial}

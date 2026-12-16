@@ -5,10 +5,10 @@ import { motion, cubicBezier } from "framer-motion";
 
 /* ================= DATA ================= */
 const stats = [
-  { value: "500+", label: "Learners & counting", icon: "🎓" },
-  { value: "800+", label: "Courses & Video", icon: "📺" },
-  { value: "1,000+", label: "Certified Students", icon: "🎓" },
-  { value: "100+", label: "Registered Enrolls", icon: "👥" },
+  { value: "লাইভ + রেকর্ডেড", label: "প্রতিটি ক্লাস লাইভ হয়; মিস করলে রেকর্ডেড ভিডিও দেখে নেওয়া যায়", icon: "🎥" },
+  { value: "খাতা চেক", label: "হোমওয়ার্কের ছবির উপরেই শিক্ষক ভুলগুলো দাগিয়ে নম্বর দেন", icon: "✍️" },
+  { value: "MCQ ও সৃজনশীল", label: "বোর্ড প্যাটার্নে নিয়মিত পরীক্ষা, রেজাল্ট ও মেরিট লিস্ট", icon: "📝" },
+  { value: "অগ্রগতি রিপোর্ট", label: "অধ্যায় অনুযায়ী কোথায় ভালো, কোথায় আরও অনুশীলন দরকার", icon: "📈" },
 ];
 
 /* ================= CARD ANIMATION ================= */
@@ -56,7 +56,7 @@ const WhyChooseUs = () => {
           viewport={{ once: true, amount: 0.6 }}
           className="inline-block mb-4 px-6 py-2 rounded-full bg-blue-100 text-blue-600 text-sm font-semibold"
         >
-          WHY CHOOSE US
+          কেন আমাদের সাথে পড়বে
         </motion.span>
         <motion.h2
           variants={headerVariants}
@@ -66,8 +66,8 @@ const WhyChooseUs = () => {
           viewport={{ once: true, amount: 0.6 }}
           className="text-3xl md:text-4xl font-bold text-gray-900 leading-snug"
         >
-          Creating A Community Of <br />
-          Life Long Learners.
+          শুধু ভিডিও নয় — <br />
+          প্রতিটি শিক্ষার্থীর খাতা দেখা হয়
         </motion.h2>
       </div>
 
@@ -104,7 +104,7 @@ const WhyChooseUs = () => {
                   {item.icon}
                 </div>
 
-                <h3 className="text-4xl font-bold text-gray-900 mb-3 mt-10">
+                <h3 className="text-2xl font-bold text-gray-900 mb-3 mt-10">
                   {item.value}
                 </h3>
                 <p className="text-gray-500 text-sm">{item.label}</p>
