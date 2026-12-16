@@ -5,7 +5,7 @@ import { BookOpen, CalendarClock, ClipboardCheck, FileText, Megaphone, Radio, Tr
 import { Badge, Card, EmptyState, PageHeader, StatCard } from "@/components/dashboard/ui";
 import { useMockUser } from "@/lib/mock-auth";
 import { bn, fmtDateTime, fmtTime, percent, relDay } from "@/lib/format";
-import { notices } from "@/lib/mock/data";
+import { me, notices } from "@/lib/mock/data";
 import {
   courseOfBatch,
   homeworkStateLabel,
@@ -15,7 +15,7 @@ import {
   totalMarks,
   upcomingLive,
 } from "@/lib/mock/queries";
-import { useSubmissions } from "@/lib/mock/store";
+import { useAttempts, useSubmissions } from "@/lib/mock/store";
 
 export default function StudentHome() {
   const user = useMockUser();
@@ -25,6 +25,10 @@ export default function StudentHome() {
   const pending = homework.filter((h) => h.state === "todo" || h.state === "resubmit" || h.state === "late");
   const exams = myExams();
   const nextExam = exams.find((e) => e.upcoming);
+  const attempts = useAttempts();
+  const liveExams = exams.filter(
+    (e) => e.window === "live" && !attempts.some((a) => a.examId === e.exam.id && a.studentId === me.id && a.status !== "in_progress"),
+  );
   const results = exams.filter((e) => e.result);
   const avg = results.length
     ? Math.round(results.reduce((t, e) => t + percent(e.result!.obtained, e.result!.total), 0) / results.length)
@@ -35,6 +39,24 @@ export default function StudentHome() {
   return (
     <>
       <PageHeader title={`স্বাগতম, ${user?.name ?? ""}!`} subtitle="আজকের ক্লাস, জমা বাকি হোমওয়ার্ক আর সাম্প্রতিক রেজাল্ট এক নজরে" />
+
+      {liveExams.map(({ exam: e }) => (
+        <Link
+          key={e.id}
+          href={`/dashboard/exams/${e.id}`}
+          className="mb-4 flex items-center gap-3 rounded-2xl bg-linear-to-r from-green-600 to-emerald-600 p-4 text-white shadow-sm hover:opacity-95"
+        >
+          <span className="relative flex h-3 w-3">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+            <span className="relative inline-flex h-3 w-3 rounded-full bg-white" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">পরীক্ষা চলছে: {e.title}</span>
+            <span className="text-sm text-green-100">{bn(e.durationMin)} মিনিট · {bn(e.totalMarks)} নম্বর</span>
+          </span>
+          <span className="rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-green-700">এখনই দাও</span>
+        </Link>
+      ))}
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard icon={BookOpen} label="চলমান কোর্স" value={bn(enrolls.length)} tone="blue" />

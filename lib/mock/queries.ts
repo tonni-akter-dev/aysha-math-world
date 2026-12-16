@@ -1,4 +1,5 @@
 import type { Assignment, Submission } from "@/lib/types";
+import { examWindow } from "@/lib/exam";
 import {
   assignments,
   batches,
@@ -34,7 +35,7 @@ export function myEnrollments() {
     });
 }
 
-const myBatchIds = () => enrollments.filter((e) => e.studentId === me.id).map((e) => e.batchId);
+export const myBatchIds = () => enrollments.filter((e) => e.studentId === me.id).map((e) => e.batchId);
 
 export function myLessons() {
   const ids = myBatchIds();
@@ -92,6 +93,7 @@ export function myExams(now = Date.now()) {
       course: courseOfBatch(e.batchId),
       result: examResults.find((r) => r.examId === e.id && r.studentId === me.id),
       upcoming: new Date(e.startsAt).getTime() > now,
+      window: examWindow(e, now),
     }))
     .sort((a, b) => a.exam.startsAt.localeCompare(b.exam.startsAt));
 }
