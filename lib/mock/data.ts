@@ -390,3 +390,34 @@ export const commentBank = [
   "চমৎকার!",
   "আরও পরিষ্কার করে লেখো",
 ];
+
+/* ---------- Admin-side mock data ---------- */
+
+/** Payments from other students over the last six months, for revenue reports. */
+const methods: Payment["method"][] = ["bkash", "bkash", "nagad", "bkash", "rocket", "cash"];
+for (let m = 5; m >= 0; m--) {
+  students.slice(1).forEach((s, i) => {
+    if ((m + i) % 4 === 3) return; // some months missing, so the chart isn't flat
+    const courseId = i % 3 === 0 ? "co-9hm" : "co-9gm";
+    payments.push({
+      id: `pa-${m}-${s.id}`,
+      studentId: s.id,
+      courseId,
+      amount: courseId === "co-9hm" ? 900 : 800,
+      method: methods[(i + m) % methods.length],
+      trxId: `${["BK", "NG", "RK"][i % 3]}${(m * 7919 + i * 104729).toString(36).toUpperCase().padStart(8, "X")}`,
+      status: "paid",
+      paidAt: at(-m * 30 - i, 11),
+    });
+  });
+}
+payments.push(
+  { id: "pa-pend-1", studentId: "st6", courseId: "co-9gm", amount: 800, method: "bkash", trxId: "BK8H2J4K6L", status: "pending", paidAt: at(0, 8), period: "ডিসেম্বর" },
+  { id: "pa-pend-2", studentId: "st7", courseId: "co-8m", amount: 3500, method: "nagad", trxId: "NG3F5G7H9J", status: "pending", paidAt: at(-1, 21) },
+);
+
+/** Number the admin's manual-payment instructions show to students. */
+export const paymentAccounts = [
+  { method: "bKash (Personal)", number: "01XXXXXXXXX" },
+  { method: "Nagad (Personal)", number: "01XXXXXXXXX" },
+];

@@ -13,6 +13,7 @@ import {
   batchStudents,
   students,
   teacherMe,
+  payments,
 } from "./data";
 
 export const getBatch = (id: string) => batches.find((b) => b.id === id)!;
@@ -156,4 +157,26 @@ export function checkQueue(subs: Submission[]) {
         .map((s) => ({ submission: s, assignment: a, student: getStudent(s.studentId) })),
     )
     .sort((x, y) => x.submission.submittedAt.localeCompare(y.submission.submittedAt));
+}
+
+/* ---------- Admin side ---------- */
+
+/** Paid revenue per calendar month, oldest first, for the last `n` months. */
+export function monthlyRevenue(n = 6) {
+  const now = new Date();
+  const out: { key: string; label: string; total: number }[] = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    out.push({
+      key: `${d.getFullYear()}-${d.getMonth()}`,
+      label: new Intl.DateTimeFormat("bn-BD", { month: "short" }).format(d),
+      total: 0,
+    });
+  }
+  for (const p of payments.filter((p) => p.status === "paid")) {
+    const d = new Date(p.paidAt);
+    const row = out.find((r) => r.key === `${d.getFullYear()}-${d.getMonth()}`);
+    if (row) row.total += p.amount;
+  }
+  return out;
 }
