@@ -28,7 +28,7 @@ const HIDE_ON = ["/login", "/signup", "/forgot-password"];
 
 const Footer = () => {
   const pathname = usePathname();
-  if (HIDE_ON.includes(pathname)) return null;
+  if (HIDE_ON.includes(pathname) || /^\/(dashboard|teacher|admin)(\/|$)/.test(pathname)) return null;
 
   const { facebook, youtube } = site.social;
   const year = new Date().getFullYear();
