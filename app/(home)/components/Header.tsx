@@ -95,17 +95,19 @@ const Header = () => {
                           <LayoutDashboard className="h-4 w-4" />
                           ড্যাশবোর্ড
                         </Link>
-                        <Link
-                          href="/user/profile"
-                          onClick={() => setProfileOpen(false)}
-                          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-700 transition hover:bg-gray-100"
-                        >
-                          <User className="h-4 w-4" />
-                          আমার প্রোফাইল
-                        </Link>
                         {user.role === "student" && (
                           <Link
-                            href="/user/profile"
+                            href="/dashboard/profile"
+                            onClick={() => setProfileOpen(false)}
+                            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-700 transition hover:bg-gray-100"
+                          >
+                            <User className="h-4 w-4" />
+                            আমার প্রোফাইল
+                          </Link>
+                        )}
+                        {user.role === "student" && (
+                          <Link
+                            href="/dashboard/courses"
                             onClick={() => setProfileOpen(false)}
                             className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-700 transition hover:bg-gray-100"
                           >

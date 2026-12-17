@@ -39,7 +39,8 @@ export default function LoginPage() {
     setLoading(true);
     // Demo only: real authentication arrives with the backend (phase 2).
     signIn({ name: demoNames[role], phone: normalizePhone(phone), role });
-    router.push(roleHome[role]);
+    const nextPath = new URLSearchParams(window.location.search).get("next");
+    router.push(nextPath && nextPath.startsWith("/") ? nextPath : roleHome[role]);
   };
 
   return (

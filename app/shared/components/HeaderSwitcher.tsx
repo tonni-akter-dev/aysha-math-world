@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import Header from "@/app/(home)/components/Header";
-import Header2 from "./Header2";
 
 const HeaderSwitcher = () => {
   const pathname = usePathname();
@@ -10,10 +9,8 @@ const HeaderSwitcher = () => {
   // Full-screen auth pages have their own branding
   if (["/login", "/signup", "/forgot-password"].includes(pathname)) return null;
 
-  // Dashboard pages use the compact header
-  if (pathname === "/user/profile") {
-    return <Header2 />;
-  }
+  // Dashboards (student, teacher, admin) have their own app frame
+  if (/^\/(dashboard|teacher|admin)(\/|$)/.test(pathname)) return null;
 
   // Main site header everywhere else
   return <Header />;

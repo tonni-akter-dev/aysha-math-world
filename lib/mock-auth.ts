@@ -69,11 +69,11 @@ export const roleLabel: Record<Role, string> = {
   admin: "অ্যাডমিন",
 };
 
-/** Where each role lands after login. Teacher/admin pages arrive in phase 1. */
+/** Where each role lands after login. */
 export const roleHome: Record<Role, string> = {
-  student: "/user/profile",
-  teacher: "/user/profile",
-  admin: "/user/profile",
+  student: "/dashboard",
+  teacher: "/teacher",
+  admin: "/admin",
 };
 
 export function initials(name: string) {
