@@ -10,6 +10,9 @@ import {
   lessons,
   me,
   teachers,
+  batchStudents,
+  students,
+  teacherMe,
 } from "./data";
 
 export const getBatch = (id: string) => batches.find((b) => b.id === id)!;
@@ -107,3 +110,50 @@ export function chapterStrength() {
 }
 
 export const examTypeLabel = { mcq: "MCQ", cq: "সৃজনশীল", mixed: "MCQ + সৃজনশীল" } as const;
+
+/* ---------- Teacher side ---------- */
+
+export const getStudent = (id: string) => students.find((s) => s.id === id)!;
+
+export function teacherBatches() {
+  return batches.filter((b) => b.teacherId === teacherMe.id).map((b) => ({ ...b, course: getCourse(b.courseId) }));
+}
+
+export function teacherAssignments(subs: Submission[]) {
+  const ids = teacherBatches().map((b) => b.id);
+  return assignments
+    .filter((a) => ids.includes(a.batchId))
+    .map((a) => {
+      const latest = latestSubmissions(subs, a.id);
+      return {
+        assignment: a,
+        total: (batchStudents[a.batchId] ?? []).length,
+        submitted: latest.length,
+        toCheck: latest.filter((s) => s.status === "submitted" || s.status === "checking").length,
+        checked: latest.filter((s) => s.status === "returned").length,
+      };
+    })
+    .sort((x, y) => y.assignment.dueAt.localeCompare(x.assignment.dueAt));
+}
+
+/** Latest version of each student's submission for one assignment. */
+export function latestSubmissions(subs: Submission[], assignmentId: string) {
+  const byStudent = new Map<string, Submission>();
+  for (const s of subs.filter((s) => s.assignmentId === assignmentId)) {
+    const cur = byStudent.get(s.studentId);
+    if (!cur || s.version > cur.version) byStudent.set(s.studentId, s);
+  }
+  return [...byStudent.values()];
+}
+
+export function checkQueue(subs: Submission[]) {
+  const ids = teacherBatches().map((b) => b.id);
+  return assignments
+    .filter((a) => ids.includes(a.batchId))
+    .flatMap((a) =>
+      latestSubmissions(subs, a.id)
+        .filter((s) => s.status === "submitted" || s.status === "checking")
+        .map((s) => ({ submission: s, assignment: a, student: getStudent(s.studentId) })),
+    )
+    .sort((x, y) => x.submission.submittedAt.localeCompare(y.submission.submittedAt));
+}

@@ -329,3 +329,64 @@ export const notices: Notice[] = [
   { id: "n1", title: "মাসিক পরীক্ষার রেজাল্ট প্রকাশিত", body: "অধ্যায় ৩ ও ৬ এর মাসিক পরীক্ষার রেজাল্ট এখন দেখা যাচ্ছে।", createdAt: at(-3, 18) },
   { id: "n2", title: "শনিবার অতিরিক্ত ক্লাস", body: "এই শনিবার সকাল ১০টায় দ্বিঘাত সমীকরণের অতিরিক্ত ক্লাস হবে।", createdAt: at(-1, 12), batchId: "b-9gm-a" },
 ];
+
+/* ---------- Teacher-side mock data (teacher t1 teaches batch b-9gm-a) ---------- */
+
+export const teacherMe = teachers[0];
+
+export const students: Student[] = [
+  me,
+  { id: "st2", name: "আরিফ হোসেন", phone: "01822222222", classId: "c9" },
+  { id: "st3", name: "তাসনিম আক্তার", phone: "01833333333", classId: "c9" },
+  { id: "st4", name: "সাকিব আল মামুন", phone: "01844444444", classId: "c9" },
+  { id: "st5", name: "মারিয়া ইসলাম", phone: "01855555555", classId: "c9" },
+  { id: "st6", name: "রাফি আহমেদ", phone: "01866666666", classId: "c9" },
+  { id: "st7", name: "ফারহানা ইয়াসমিন", phone: "01877777777", classId: "c9" },
+];
+
+/** Which students sit in which batch (besides `me`, who has real enrollments above). */
+export const batchStudents: Record<string, string[]> = {
+  "b-9gm-a": ["st1", "st2", "st3", "st4", "st5", "st6", "st7"],
+  "b-9hm-a": ["st1", "st3", "st5"],
+};
+
+const p1 = { url: "/mock/hw-1-p1.svg", width: 800, height: 1100 };
+const p2 = { url: "/mock/hw-1-p2.svg", width: 800, height: 1100 };
+const t1 = { url: "/mock/hw-2-p1.svg", width: 800, height: 1100 };
+
+submissions.push(
+  // a1: two more checked, one still waiting
+  {
+    id: "sub-a1-st2", assignmentId: "a1", studentId: "st2", version: 1, pages: [p1, p2],
+    submittedAt: at(-4, 18), status: "returned", checkedAt: at(-2, 12), annotations: [],
+    marks: [{ label: "১(ক)", max: 2, got: 2 }, { label: "১(খ)", max: 4, got: 4 }, { label: "১(গ)", max: 4, got: 3 }, { label: "২", max: 5, got: 4 }],
+  },
+  {
+    id: "sub-a1-st3", assignmentId: "a1", studentId: "st3", version: 1, pages: [p1, p2],
+    submittedAt: at(-3, 22), status: "returned", checkedAt: at(-2, 13), annotations: [],
+    marks: [{ label: "১(ক)", max: 2, got: 1 }, { label: "১(খ)", max: 4, got: 2 }, { label: "১(গ)", max: 4, got: 2 }, { label: "২", max: 5, got: 3 }],
+  },
+  {
+    id: "sub-a1-st4", assignmentId: "a1", studentId: "st4", version: 1, pages: [p1, p2],
+    submittedAt: at(-2, 9), status: "submitted", annotations: [],
+    marks: [{ label: "১(ক)", max: 2, got: null }, { label: "১(খ)", max: 4, got: null }, { label: "১(গ)", max: 4, got: null }, { label: "২", max: 5, got: null }],
+  },
+  // a2: several waiting for the teacher
+  ...["st2", "st3", "st5", "st6"].map((sid, i) => ({
+    id: `sub-a2-${sid}`, assignmentId: "a2", studentId: sid, version: 1, pages: [t1],
+    submittedAt: at(-2 + i * 0.3, 19 + i), status: "submitted" as const, annotations: [],
+    marks: [{ label: "প্রমাণ", max: 5, got: null }],
+  })),
+);
+
+/** Saved remarks a teacher can drop onto a page or a part with one click. */
+export const commentBank = [
+  "চিহ্ন ভুল",
+  "সূত্র ভুল",
+  "হিসাবে ভুল",
+  "ধাপ বাদ পড়েছে",
+  "চিত্র আঁকা হয়নি",
+  "একক লেখা হয়নি",
+  "চমৎকার!",
+  "আরও পরিষ্কার করে লেখো",
+];
