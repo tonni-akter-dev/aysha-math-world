@@ -5,8 +5,8 @@
  * teacher marking). Resets on page reload. Phase 2 replaces it with API calls.
  */
 import { useSyncExternalStore } from "react";
-import type { Assignment, Submission } from "@/lib/types";
-import { assignments, submissions as seed } from "./data";
+import type { Assignment, Payment, Submission } from "@/lib/types";
+import { assignments, payments, submissions as seed } from "./data";
 
 let submissions: Submission[] = seed;
 const listeners = new Set<() => void>();
@@ -45,4 +45,22 @@ export function useAssignmentsVersion() {
     () => assignmentsVersion,
     () => assignmentsVersion,
   );
+}
+
+/* Payments: admin verifies manual bKash/Nagad payments. */
+let paymentsSnapshot: Payment[] = [...payments];
+export function usePayments() {
+  return useSyncExternalStore(
+    subscribe,
+    () => paymentsSnapshot,
+    () => paymentsSnapshot,
+  );
+}
+export function setPaymentStatus(id: string, status: Payment["status"]) {
+  paymentsSnapshot = paymentsSnapshot.map((p) => (p.id === id ? { ...p, status } : p));
+  emit();
+}
+export function addPayment(p: Payment) {
+  paymentsSnapshot = [p, ...paymentsSnapshot];
+  emit();
 }
