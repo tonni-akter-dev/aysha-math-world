@@ -7,11 +7,20 @@ import { bn, percent } from "@/lib/format";
 import type { Submission } from "@/lib/types";
 
 /** The student's view of a checked homework: score, marks per part and the marked pages. */
-export default function MarkedWork({ sub }: { sub: Submission }) {
+export default function MarkedWork({
+  sub,
+  total,
+  note,
+}: {
+  sub: Pick<Submission, "pages" | "annotations" | "marks" | "teacherComment">;
+  /** Override the score, e.g. a CQ paper where only the best N questions count. */
+  total?: { got: number; max: number };
+  note?: string;
+}) {
   const [page, setPage] = useState(0);
   const [showMarks, setShowMarks] = useState(true);
-  const got = sub.marks.reduce((t, m) => t + (m.got ?? 0), 0);
-  const max = sub.marks.reduce((t, m) => t + m.max, 0);
+  const got = total?.got ?? sub.marks.reduce((t, m) => t + (m.got ?? 0), 0);
+  const max = total?.max ?? sub.marks.reduce((t, m) => t + m.max, 0);
   const pct = percent(got, max);
   const strokes = sub.annotations.find((a) => a.pageIndex === page)?.strokes ?? [];
 
@@ -25,6 +34,7 @@ export default function MarkedWork({ sub }: { sub: Submission }) {
             <span className="text-2xl font-medium text-blue-200">/{bn(max)}</span>
           </p>
           <p className="mt-2 text-blue-100">{bn(pct)}% নম্বর পেয়েছো</p>
+          {note && <p className="mt-2 text-xs text-blue-200">{note}</p>}
         </div>
 
         {sub.teacherComment && (

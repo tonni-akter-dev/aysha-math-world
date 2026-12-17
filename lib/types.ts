@@ -112,7 +112,83 @@ export type Exam = {
   durationMin: number;
   totalMarks: number;
   negativeMark?: number;
+  /** Questions from the bank, in paper order. */
+  questionIds?: ID[];
+  /** CQ papers: answer any N of the questions (e.g. any 5 of 8). */
+  cqAnswerCount?: number;
+  shuffle?: boolean;
 };
+
+/** A student's sitting of one exam: MCQ answers and, for CQ, the photographed answer script. */
+export type ExamAttempt = {
+  id: ID;
+  examId: ID;
+  studentId: ID;
+  startedAt: string;
+  submittedAt?: string;
+  /** question id → chosen option index (null = skipped) */
+  mcqAnswers: Record<ID, number | null>;
+  pages: Page[];
+  status: "in_progress" | "submitted" | "checking" | "returned";
+  annotations: PageAnnotation[];
+  marks: PartMark[];
+  teacherComment?: string;
+  checkedAt?: string;
+};
+
+/* ---------- Question bank ---------- */
+
+/** সাধারণ, বহুপদী সমাপ্তিসূচক, অভিন্ন তথ্যভিত্তিক */
+export type McqKind = "single" | "multi" | "common";
+export type Difficulty = "easy" | "medium" | "hard";
+
+type QuestionBase = {
+  id: ID;
+  subjectId: ID;
+  chapterId: ID;
+  difficulty: Difficulty;
+  /** "ঢাকা বোর্ড ২০২৩", "নিজস্ব" ... */
+  source?: string;
+  createdBy: ID;
+  createdAt: string;
+};
+
+/**
+ * Text fields may hold math as LaTeX between $…$ (inline) or $$…$$ (display).
+ */
+export type McqQuestion = QuestionBase & {
+  type: "mcq";
+  mcqKind: McqKind;
+  /** অভিন্ন তথ্যভিত্তিক: the shared passage, and a group id tying its questions together */
+  passage?: string;
+  groupId?: ID;
+  stem: string;
+  /** বহুপদী: the numbered statements i, ii, iii */
+  statements?: string[];
+  options: string[];
+  answer: number;
+  marks: number;
+  explanation?: string;
+};
+
+export type CqPart = { label: string; text: string; marks: number; rubric?: string };
+
+export type CqQuestion = QuestionBase & {
+  type: "cq";
+  /** উদ্দীপক */
+  stimulus: string;
+  image?: string;
+  parts: CqPart[];
+};
+
+export type ShortQuestion = QuestionBase & {
+  type: "short";
+  text: string;
+  marks: number;
+  answer?: string;
+};
+
+export type Question = McqQuestion | CqQuestion | ShortQuestion;
 
 export type ExamResult = {
   examId: ID;

@@ -28,6 +28,11 @@ export function at(days: number, hour = 10, minute = 0) {
   return d.toISOString();
 }
 
+/** A time a few minutes from now (negative = in the past), used for exams that are running now. */
+export function minutesFromNow(min: number) {
+  return new Date(Date.now() + min * 60_000).toISOString();
+}
+
 export const classes: ClassLevel[] = [
   { id: "c7", name: "শ্রেণী ৭" },
   { id: "c8", name: "শ্রেণী ৮" },
@@ -276,9 +281,10 @@ export const exams: Exam[] = [
     type: "mcq",
     chapterIds: ["ch-eq"],
     startsAt: at(3, 20),
-    durationMin: 20,
-    totalMarks: 25,
+    durationMin: 8,
+    totalMarks: 6,
     negativeMark: 0.25,
+    questionIds: ["q7", "q8", "q9", "q10", "q11", "q12"],
   },
   {
     id: "ex4",
@@ -289,6 +295,43 @@ export const exams: Exam[] = [
     startsAt: at(5, 17),
     durationMin: 60,
     totalMarks: 30,
+  },
+  {
+    id: "ex5",
+    batchId: "b-9gm-a",
+    title: "অনুশীলনী MCQ — অধ্যায় ৩ ও ৬",
+    type: "mcq",
+    chapterIds: ["ch-alg", "ch-eq"],
+    startsAt: minutesFromNow(-3),
+    durationMin: 15,
+    totalMarks: 12,
+    negativeMark: 0.25,
+    questionIds: ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12"],
+    shuffle: true,
+  },
+  {
+    id: "ex6",
+    batchId: "b-9gm-a",
+    title: "সৃজনশীল অনুশীলনী — অধ্যায় ৩ ও ৬",
+    type: "cq",
+    chapterIds: ["ch-alg", "ch-eq"],
+    startsAt: minutesFromNow(-10),
+    durationMin: 60,
+    totalMarks: 20,
+    questionIds: ["q13", "q14", "q15", "q16"],
+    cqAnswerCount: 2,
+  },
+  {
+    id: "ex7",
+    batchId: "b-9gm-a",
+    title: "সৃজনশীল — বীজগাণিতিক রাশি ও সমীকরণ",
+    type: "cq",
+    chapterIds: ["ch-alg", "ch-eq"],
+    startsAt: at(-2, 17),
+    durationMin: 60,
+    totalMarks: 20,
+    questionIds: ["q13", "q15"],
+    cqAnswerCount: 2,
   },
 ];
 
